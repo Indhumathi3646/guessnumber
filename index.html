@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guess The Number</title>
+    <link rel="stylesheet" href="guess.css" />
+  </head>
+  <body>
+    <div class="game-container">
+      <h1>🎯 Guess The Number</h1>
+      <input id="guessnumber" type="number" placeholder="Enter a number 0–9" />
+      <button onclick="check()">Check</button>
+      <p id="result">🤔 You Are Wrong/Right</p>
+      <p id="score">Score: 10</p>
+    </div>
+
+    <script>
+      const guessInput = document.getElementById("guessnumber");
+      const result = document.getElementById("result");
+      const scoreDisplay = document.getElementById("score");
+
+      let randomNumber = Math.floor(Math.random() * 10);
+      let score = 10;
+
+      function check() {
+        const enteredNumber = parseInt(guessInput.value);
+        if (enteredNumber === randomNumber) {
+          result.textContent = "✅ Correct! 🎉";
+          result.className = "right";
+        } else {
+          score -= 1;
+          scoreDisplay.textContent = "Score: " + score;
+          result.textContent = "❌ Wrong! Try again.";
+          result.className = "wrong";
+        }
+      }
+    </script>
+  </body>
+</html>

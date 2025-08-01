@@ -1,0 +1,109 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top left, #2c3e50, #000000);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: whitesmoke;
+}
+
+
+.game-container {
+  background: linear-gradient(145deg, #1f1f1f, #2c2c2c);
+  padding: 40px 50px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+  border: 2px solid #00ffd5;
+  animation: popIn 0.8s ease;
+}
+
+
+h1 {
+  font-size: 2rem;
+  color: rgb(167, 240, 167);
+  margin-bottom: 25px;
+  font-style: italic;
+}
+
+/* Input field */
+input[type="number"] {
+  padding: 12px 15px;
+  width: 80%;
+  font-size: 1rem;
+  border: 2px solid #00ffd5;
+  border-radius: 10px;
+  background: rgb(41, 38, 38);
+  color:whitesmoke;
+  outline: none;
+  transition: border 0.3s, box-shadow 0.3s;
+}
+
+input[type="number"]:focus {
+  border-color: palevioletred;
+  box-shadow: 0 0 10px purple;
+}
+
+/* Button styling */
+button {
+  margin-top: 20px;
+  padding: 12px 30px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: whitesmoke;
+  background: linear-gradient(45deg, #00ffd5, #ff00aa);
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px blue;
+}
+
+
+#result {
+  font-size: 1.2rem;
+  margin-top: 25px;
+  transition: color 0.4s ease;
+}
+
+#result.right {
+  color: #00ff88;
+}
+
+#result.wrong {
+  color: #ff4444;
+}
+
+
+#score {
+  margin-top: 15px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: whitesmoke;
+}
+
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
